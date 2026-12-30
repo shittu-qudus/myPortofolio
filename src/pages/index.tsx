@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Sidebar from "./sidebar";
 import Head from "next/head";
+import { FaApple, FaCheckCircle, FaGooglePlay } from "react-icons/fa";
 
 interface Tech {
   id: number;
@@ -16,6 +17,14 @@ interface Project {
   title: string;
   about: string;
   url: string;
+  category?: string;
+  role?: string;
+  technologies?: string[];
+  features?: string[];
+  screenshots?: string[];
+  icon?: string;
+  appStoreUrl?: string;
+  playStoreUrl?: string;
 }
 
 const Technologies: Tech[] = [
@@ -35,6 +44,33 @@ const Technologies: Tech[] = [
 ];
 
 const Projects: Project[] = [
+  {
+    id: 13,
+    logo: "/buttascreens/butta.png",
+    icon: "/buttascreens/butta.png",
+    title: "Butta",
+    about: "An AI-powered personal and family healthcare companion bringing health assistance, care services, and healthcare management into one mobile app.",
+    url: "#butta-health",
+    category: "Mobile Application · Healthcare · AI",
+    role: "Mobile App Engineer",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.buttahealth.app&pcampaignid=web_share",
+    technologies: ["React Native", "Expo", "TypeScript", "Expo Router", "REST APIs", "RevenueCat", "React Hooks", "Context API"],
+    features: [
+      "AI-powered health assistant with voice interaction",
+      "Personal and family healthcare management",
+      "Healthcare journey tracking and marketplace",
+      "Care service access and premium billing",
+      "Secure authentication, accounts, and backend API integration",
+    ],
+    screenshots: [
+      "Butta_App_Store_Screenshot_01_1179x2556.png",
+      "Butta_App_Store_Screenshot_02_1179x2556.png",
+      "Butta_App_Store_Screenshot_03_1179x2556.png",
+      "Butta_App_Store_Screenshot_04_1179x2556.png",
+      "Butta_App_Store_Screenshot_05_1179x2556.png",
+      "Butta_App_Store_Screenshot_08_1179x2556.png",
+    ].map((name) => `/buttascreens/${name}`),
+  },
   {
     id: 1, // Fixed: was 8
     logo: "/logo/truemind.png",
@@ -479,18 +515,63 @@ export default function Home() {
           margin: 0;
         }
 
+        .hm-card-featured {
+          grid-column: 1 / -1;
+          display: grid;
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+          gap: 1.5rem;
+          padding: 1.5rem;
+          background: linear-gradient(135deg, rgba(178,146,255,0.09), rgba(255,255,255,0.035) 55%);
+          border-color: rgba(178,146,255,0.24);
+          font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        }
+        .hm-featured-copy { min-width: 0; }
+        .hm-featured-brand { display: flex; align-items: center; gap: 0.85rem; }
+        .hm-featured-icon { flex: 0 0 auto; width: 58px; height: 58px; border-radius: 15px; object-fit: cover; box-shadow: 0 5px 20px rgba(0,0,0,0.25); }
+        .hm-featured-title span { color: rgba(255,255,255,0.55); font-weight: 500; }
+        .hm-featured-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+        .hm-featured-category { color: #b292ff; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
+        .hm-featured-title { margin: 0.4rem 0 0; color: white; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.03em; }
+        .hm-featured-role { margin: 0.25rem 0 0; color: rgba(255,255,255,0.62); font-size: 0.9rem; }
+        .hm-live-badge { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid rgba(80,227,194,0.24); border-radius: 999px; padding: 0.42rem 0.7rem; background: rgba(80,227,194,0.07); color: #b8f1e3; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
+        .hm-live-badge svg { color: #50e3c2; font-size: 0.78rem; }
+        .hm-featured-desc { color: rgba(255,255,255,0.58); font-size: 0.86rem; line-height: 1.7; margin: 1rem 0; }
+        .hm-featured-label { color: white; font-size: 0.76rem; margin: 1rem 0 0.5rem; }
+        .hm-featured-features { display: flex; flex-direction: column; align-items: stretch; gap: 0.55rem; list-style: none; padding: 0; margin: 0; }
+        .hm-featured-features li { display: flex; align-items: flex-start; justify-content: flex-start; gap: 0.6rem; color: rgba(255,255,255,0.68); font-size: 0.82rem; line-height: 1.55; }
+        .hm-featured-check { flex: 0 0 auto; margin-top: 0.2rem; color: #b292ff; font-size: 0.8rem; }
+        .hm-tech-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .hm-tech-tags span { border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; padding: 0.25rem 0.55rem; color: rgba(255,255,255,0.7); font-size: 0.68rem; }
+        .hm-store-links { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.1rem; }
+        .hm-store-button { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: white; font: inherit; font-size: 0.76rem; text-decoration: none; }
+        .hm-store-button small { color: rgba(255,255,255,0.45); font-size: 0.62rem; }
+        .hm-store-button:disabled { cursor: not-allowed; opacity: 0.78; }
+        .hm-store-pending { background: rgba(255,255,255,0.035); color: rgba(255,255,255,0.72); }
+        .hm-store-pending small { color: #d5c5ff; }
+        .hm-featured-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; gap: 0.55rem; }
+        .hm-featured-gallery::-webkit-scrollbar { height: 4px; }
+        .hm-featured-gallery::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+        .hm-featured-shot { position: relative; aspect-ratio: 1179 / 2556; overflow: hidden; border-radius: 8px; background: rgba(255,255,255,0.06); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+        .hm-featured-shot img { object-fit: cover; }
+
         /* ══ Pagination ════════════════════════════════════════════════════ */
         .hm-pagination { display: none; }
 
         /* ══ Responsive ════════════════════════════════════════════════════ */
         @media (max-width: 900px) {
           .hm-grid-desktop { grid-template-columns: repeat(2, 1fr); }
+          .hm-card-featured { grid-template-columns: 1fr; }
+          .hm-featured-gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); }
         }
 
         @media (max-width: 640px) {
           .hm-hero { min-height: 92vh; padding: 2rem 1.2rem; }
           .hm-ticker-wrap { padding: 0.9rem 1.2rem; }
           .hm-projects { padding: 3rem 1.2rem 4rem; }
+          .hm-card-featured { padding: 1.1rem; }
+          .hm-featured-heading { flex-direction: column; }
+          .hm-featured-gallery { grid-template-columns: repeat(6, 92px); overflow-x: auto; padding: 0.2rem 0 0.55rem; gap: 0.55rem; }
+          .hm-featured-shot { border-radius: 7px; }
 
           /* Switch to paginated on mobile */
           .hm-grid-desktop { display: none; }
@@ -538,6 +619,61 @@ export default function Home() {
 }
 
 function ProjectCard({ project }: { project: Project }) {
+  if (project.screenshots) {
+    return (
+      <article className="hm-card hm-card-featured" id="butta-health">
+        <div className="hm-featured-copy">
+          <div className="hm-featured-heading">
+            <div>
+              <div className="hm-featured-brand">
+                {project.icon && <Image className="hm-featured-icon" src={project.icon} alt="Butta app icon" width={58} height={58} />}
+                <div>
+                  <span className="hm-featured-category">{project.category}</span>
+                  <h3 className="hm-featured-title">{project.title}<span> Health</span></h3>
+                </div>
+              </div>
+              <p className="hm-featured-role">Role: {project.role}</p>
+            </div>
+            <span className="hm-live-badge"><FaGooglePlay aria-hidden="true" /> Live on Google Play</span>
+          </div>
+          <p className="hm-featured-desc">{project.about}</p>
+          <h4 className="hm-featured-label">What I worked with</h4>
+          <ul className="hm-featured-features">
+            {project.features?.map((feature) => (
+              <li key={feature}>
+                <FaCheckCircle className="hm-featured-check" aria-hidden="true" />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <h4 className="hm-featured-label">Technology</h4>
+          <div className="hm-tech-tags">
+            {project.technologies?.map((technology) => <span key={technology}>{technology}</span>)}
+          </div>
+          <div className="hm-store-links" aria-label="App download links">
+            {project.appStoreUrl ? (
+              <a className="hm-store-button" href={project.appStoreUrl} target="_blank" rel="noopener noreferrer"><FaApple aria-hidden="true" /> App Store</a>
+            ) : (
+              <button className="hm-store-button hm-store-pending" type="button" disabled title="The Apple App Store listing is under review"><FaApple aria-hidden="true" /> App Store <small>Under review</small></button>
+            )}
+            {project.playStoreUrl ? (
+              <a className="hm-store-button" href={project.playStoreUrl} target="_blank" rel="noopener noreferrer"><FaGooglePlay aria-hidden="true" /> Google Play</a>
+            ) : (
+              <button className="hm-store-button" type="button" disabled title="Google Play URL not provided"><FaGooglePlay aria-hidden="true" /> Google Play <small>link needed</small></button>
+            )}
+          </div>
+        </div>
+        <div className="hm-featured-gallery" aria-label="Butta Health app screenshots">
+          {project.screenshots.map((screenshot, index) => (
+            <div className="hm-featured-shot" key={screenshot}>
+              <Image src={screenshot} alt={`Butta Health app screen ${index + 1}`} fill sizes="(max-width: 640px) 34vw, (max-width: 900px) 20vw, 150px" />
+            </div>
+          ))}
+        </div>
+      </article>
+    );
+  }
+
   return (
     <div className="hm-card">
       <div className="hm-card-img">
