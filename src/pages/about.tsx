@@ -1,4 +1,5 @@
 import Sidebar from "./sidebar";
+import { motion, useReducedMotion } from "framer-motion";
 
 const skills = [
   "JavaScript & TypeScript",
@@ -13,6 +14,14 @@ const skills = [
 ];
 
 const About = () => {
+  const shouldReduceMotion = useReducedMotion();
+  const reveal = {
+    initial: shouldReduceMotion ? false : { opacity: 0, y: 22 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.18 },
+    transition: { duration: shouldReduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] as const },
+  };
+
   return (
     <>
       <div className="sidebar-comp">
@@ -22,19 +31,24 @@ const About = () => {
       <main id="about-comp">
 
         {/* ── Hero ── */}
-        <section className="ab-hero">
+        <motion.section
+          className="ab-hero"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+        >
           <div className="ab-badge">Frontend, Full-Stack &amp; Cloud Engineer</div>
           <h1 className="ab-name">SHITTU QUDUS</h1>
           <p className="ab-tagline">
             I build fast, accessible, and beautifully crafted digital experiences
             — for the web, mobile, and the cloud.
           </p>
-        </section>
+        </motion.section>
 
         <div className="ab-divider" />
 
         {/* ── Who I Am ── */}
-        <section className="ab-section">
+        <motion.section className="ab-section" {...reveal}>
           <h2 className="ab-section-title">Who I Am</h2>
           <p className="ab-text">
             My background is unconventional — I studied Food Science and
@@ -49,10 +63,10 @@ const About = () => {
             between beautiful interfaces, robust backends, and scalable cloud
             infrastructure.
           </p>
-        </section>
+        </motion.section>
 
         {/* ── Journey ── */}
-        <section className="ab-section">
+        <motion.section className="ab-section" {...reveal}>
           <h2 className="ab-section-title">My Journey</h2>
           <p className="ab-text">
             I completed a rigorous frontend engineering programme at{" "}
@@ -63,16 +77,23 @@ const About = () => {
           </p>
           <ul className="ab-skills">
             {skills.map((skill) => (
-              <li key={skill} className="ab-chip">
+              <motion.li
+                key={skill}
+                className="ab-chip"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: shouldReduceMotion ? 0 : 0.04 }}
+              >
                 <span className="ab-dot" />
                 {skill}
-              </li>
+              </motion.li>
             ))}
           </ul>
-        </section>
+        </motion.section>
 
         {/* ── Cloud Engineering ── */}
-        <section className="ab-section">
+        <motion.section className="ab-section" {...reveal}>
           <h2 className="ab-section-title">Cloud Engineering</h2>
           <p className="ab-text">
             Beyond the frontend, I architect and deploy scalable cloud solutions
@@ -81,10 +102,10 @@ const About = () => {
             resilient, cost-efficient, and ready to scale — from containerized
             microservices to serverless architectures.
           </p>
-        </section>
+        </motion.section>
 
         {/* ── Looking For ── */}
-        <section className="ab-section ab-box">
+        <motion.section className="ab-section ab-box" {...reveal}>
           <h2 className="ab-section-title">What I&apos;m Looking For</h2>
           <p className="ab-text">
             I&apos;m actively seeking <strong>international internships</strong>,
@@ -92,17 +113,17 @@ const About = () => {
             and keep growing. If you value clean code, great design, and a
             developer who cares about the user — let&apos;s talk.
           </p>
-        </section>
+        </motion.section>
 
         {/* ── Beyond Code ── */}
-        <section className="ab-section">
+        <motion.section className="ab-section" {...reveal}>
           <h2 className="ab-section-title">Beyond the Code</h2>
           <p className="ab-text">
             When I step away from the editor I&apos;m probably dissecting a
             cinematography reel, exploring where tech meets creativity, or
             picking up a skill I didn&apos;t know I needed yet.
           </p>
-        </section>
+        </motion.section>
 
       </main>
 

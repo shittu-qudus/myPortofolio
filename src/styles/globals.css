@@ -158,6 +158,77 @@ li {
   gap: 30px;
 }
 
+.navlist a {
+  position: relative;
+  display: inline-block;
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.navlist a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1px;
+  background: var(--secondary-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+.navlist a:hover,
+.navlist a:focus-visible {
+  color: white;
+  transform: translateY(-2px);
+}
+
+.navlist a:hover::after,
+.navlist a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.icons a,
+.soicial a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms ease;
+}
+
+.icons a svg,
+.soicial a svg {
+  display: block;
+  transform-origin: center;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.icons a:hover,
+.icons a:focus-visible,
+.soicial a:hover,
+.soicial a:focus-visible {
+  transform: translateY(-2px);
+}
+
+.icons a:hover svg,
+.icons a:focus-visible svg,
+.soicial a:hover svg,
+.soicial a:focus-visible svg {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 7px rgba(178, 146, 255, 0.65));
+}
+
+.navlist a:focus-visible,
+.icons a:focus-visible,
+.soicial a:focus-visible,
+.sidebar-toggle:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
 /* Main content styles */
 .home-content {
   display: flex;
@@ -411,11 +482,95 @@ li {
   flex-direction: row;
   justify-content: space-around;
   align-items: center;
-  transition: transform 0.3s ease;
+  border: 1px solid transparent;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .footer-content:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
+  border-color: rgba(178, 146, 255, 0.22);
+  box-shadow: 0 12px 30px rgba(178, 146, 255, 0.08);
+}
+
+.soicial li {
+  margin: 0;
+}
+
+.follow-me {
+  transition: color 200ms ease, letter-spacing 200ms ease;
+}
+
+.footer-content:hover .follow-me {
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.04em;
+}
+
+/* Shared toast for visit and contact confirmations */
+.ct-toast {
+  position: fixed;
+  z-index: 1200;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: min(420px, calc(100vw - 2rem));
+  padding: 1rem 1rem 1rem 1.1rem;
+  border: 1px solid rgba(80,227,194,0.28);
+  border-radius: 14px;
+  background: rgba(18, 25, 24, 0.96);
+  color: #fff;
+  box-shadow: 0 18px 55px rgba(0,0,0,0.42), 0 0 28px rgba(80,227,194,0.08);
+  backdrop-filter: blur(14px);
+}
+
+.ct-toast-check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.2rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: rgba(80,227,194,0.14);
+  color: #50e3c2;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.ct-toast-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.ct-toast-copy strong { font-size: 0.92rem; }
+.ct-toast-copy span { color: rgba(255,255,255,0.62); font-size: 0.8rem; line-height: 1.45; }
+
+.ct-toast-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255,255,255,0.55);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.ct-toast-close:hover,
+.ct-toast-close:focus-visible { color: white; background: rgba(255,255,255,0.1); }
+.ct-toast-close:focus-visible { outline: 2px solid #50e3c2; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-toast-close { transition: none; }
 }
 
 /* Sidebar */
@@ -454,6 +609,10 @@ li {
 
 .sidebar-toggle:hover {
   transform: rotate(90deg);
+}
+
+.sidebar-toggle:active {
+  transform: rotate(90deg) scale(0.92);
 }
 
 /* Overlay */
@@ -549,6 +708,14 @@ li {
 .nav-links a:hover,
 .social-icons a:hover {
   color: white;
+}
+
+.nav-links a:focus-visible,
+.social-icons a:focus-visible {
+  color: white;
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 5px;
+  border-radius: 3px;
 }
 
 .sidebar-comp {

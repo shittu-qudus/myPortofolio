@@ -1,13 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Sidebar from "./sidebar";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 type Status = "idle" | "sending" | "success" | "error";
 
 const Contact = () => {
+  const shouldReduceMotion = useReducedMotion();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+
+  useEffect(() => {
+    if (status !== "success") return;
+    const timeout = window.setTimeout(() => setStatus("idle"), 5000);
+    return () => window.clearTimeout(timeout);
+  }, [status]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,7 +53,12 @@ const Contact = () => {
 
       <main id="contact-comp">
         {/* ── Left: copy ── */}
-        <div className="ct-left">
+        <motion.div
+          className="ct-left"
+          initial={shouldReduceMotion ? false : { opacity: 0, x: -24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
           <span className="ct-badge">Get in touch</span>
           <h1 className="ct-heading">
             Let&apos;s Build Something<br />
@@ -61,12 +74,22 @@ const Contact = () => {
               shittuqadekunle@gmail.com
             </a>
           </div>
-        </div>
+        </motion.div>
 
         {/* ── Right: form ── */}
-        <div className="ct-right">
+        <motion.div
+          className="ct-right"
+          initial={shouldReduceMotion ? false : { opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.65, delay: shouldReduceMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
+        >
           <form className="ct-form" onSubmit={handleSubmit}>
-            <div className="ct-field">
+            <motion.div
+              className="ct-field"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: shouldReduceMotion ? 0 : 0.2 }}
+            >
               <label className="ct-label" htmlFor="name">Your Name</label>
               <input
                 id="name"
@@ -77,9 +100,14 @@ const Contact = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
-            </div>
+            </motion.div>
 
-            <div className="ct-field">
+            <motion.div
+              className="ct-field"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: shouldReduceMotion ? 0 : 0.28 }}
+            >
               <label className="ct-label" htmlFor="email">Email Address</label>
               <input
                 id="email"
@@ -90,9 +118,14 @@ const Contact = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
-            </div>
+            </motion.div>
 
-            <div className="ct-field">
+            <motion.div
+              className="ct-field"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: shouldReduceMotion ? 0 : 0.36 }}
+            >
               <label className="ct-label" htmlFor="message">Your Message</label>
               <textarea
                 id="message"
@@ -103,33 +136,55 @@ const Contact = () => {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
               />
-            </div>
+            </motion.div>
 
-            <button
+            <motion.button
               type="submit"
               disabled={status === "sending" || status === "success"}
               className="ct-btn"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              whileHover={shouldReduceMotion || status !== "idle" ? undefined : { y: -2 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: shouldReduceMotion ? 0 : 0.42 }}
             >
               {status === "sending"
                 ? "Sending..."
                 : status === "success"
                 ? "Message Sent ✓"
                 : "Send Message →"}
-            </button>
+            </motion.button>
 
-            {status === "success" && (
-              <p className="ct-feedback ct-success">
-                🚀 Thanks! Your message is on its way.
-              </p>
-            )}
             {status === "error" && (
               <p className="ct-feedback ct-error">
                 ⚠️ Something went wrong. Please try again.
               </p>
             )}
           </form>
-        </div>
+        </motion.div>
       </main>
+
+      <AnimatePresence>
+        {status === "success" && (
+          <motion.div
+            className="ct-toast"
+            role="status"
+            aria-live="polite"
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.97 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.28, ease: "easeOut" }}
+          >
+            <span className="ct-toast-check" aria-hidden="true">✓</span>
+            <span className="ct-toast-copy">
+              <strong>Message sent</strong>
+              <span>Thanks for reaching out. I&apos;ll get back to you soon.</span>
+            </span>
+            <button className="ct-toast-close" type="button" aria-label="Dismiss confirmation" onClick={() => setStatus("idle")}>
+              ×
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <style>{`
         /* ── Layout ── */

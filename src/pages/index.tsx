@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Sidebar from "./sidebar";
 import Head from "next/head";
+import { motion, useReducedMotion } from "framer-motion";
 import { FaApple, FaCheckCircle, FaGooglePlay } from "react-icons/fa";
 
 interface Tech {
@@ -160,6 +161,7 @@ about: "A modern logistics and freight platform connecting businesses to reliabl
 const CARDS_PER_PAGE = 3;
 
 export default function Home() {
+  const shouldReduceMotion = useReducedMotion();
   const [isDownloading, setIsDownloading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -189,7 +191,6 @@ export default function Home() {
         <title>SHITTU QUDUS — Frontend & Mobile Developer</title>
         <meta name="description" content="Portfolio of Shittu Qudus, Frontend Developer and Mobile App Developer." />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
       </Head>
 
       <div className="sidebar-comp">
@@ -198,27 +199,51 @@ export default function Home() {
 
       {/* ── Hero ── */}
       <section className="hm-hero">
-        <div className="hm-hero-inner">
-          <span className="hm-badge"> SOFTWARE ENGINEER</span>
-          <h1 className="hm-hero-name">
+        <motion.div
+          className="hm-hero-inner"
+          initial={shouldReduceMotion ? false : "hidden"}
+          animate="visible"
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: shouldReduceMotion ? 0 : 0.12, delayChildren: 0.15 } },
+          }}
+        >
+          <motion.span
+            className="hm-badge"
+            variants={{ hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 12 }, visible: { opacity: 1, y: 0 } }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: "easeOut" }}
+          > SOFTWARE ENGINEER</motion.span>
+          <motion.h1
+            className="hm-hero-name"
+            variants={{ hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 }, visible: { opacity: 1, y: 0 } }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
             Hi, I&apos;m<br />
             <span className="hm-hero-highlight">SHITTU QUDUS.</span>
-          </h1>
-          <p className="hm-hero-sub">
+          </motion.h1>
+          <motion.p
+            className="hm-hero-sub"
+            variants={{ hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 16 }, visible: { opacity: 1, y: 0 } }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: "easeOut" }}
+          >
             I turn ideas into fast, accessible, and beautifully crafted digital
             experiences — for the web and for your pocket. Over the years my
             role has extended beyond coding to cross-team collaboration,
             feature definition, and shipping apps people love.
-          </p>
-          <div className="hm-hero-actions">
+          </motion.p>
+          <motion.div
+            className="hm-hero-actions"
+            variants={{ hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 12 }, visible: { opacity: 1, y: 0 } }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: "easeOut" }}
+          >
             <button className="hm-btn-primary" onClick={handleDownload} disabled={isDownloading}>
               {isDownloading ? "Opening…" : "Download Résumé ↓"}
             </button>
             <Link href="/contact" className="hm-btn-ghost">
               Get in touch →
             </Link>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* ── Tech Ticker ── */}
@@ -422,6 +447,11 @@ export default function Home() {
         }
         .hm-ticker-icon { display: flex; align-items: center; width: 28px; height: 28px; }
         .hm-ticker-icon img { object-fit: contain; }
+        .hm-ticker-icon img { transition: transform 220ms ease, filter 220ms ease; }
+        .hm-ticker-item:hover .hm-ticker-icon img {
+          transform: translateY(-2px) scale(1.12);
+          filter: drop-shadow(0 0 6px rgba(178,146,255,0.55));
+        }
         .hm-ticker-name {
           font-size: 0.85rem;
           color: rgba(255,255,255,0.55);
@@ -473,7 +503,6 @@ export default function Home() {
         }
         .hm-card:hover {
           border-color: rgba(255,255,255,0.22);
-          transform: translateY(-3px);
         }
         .hm-card-img {
           position: relative;
@@ -482,6 +511,10 @@ export default function Home() {
           background: rgba(255,255,255,0.06);
           overflow: hidden;
         }
+        .hm-card-img img {
+          transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hm-card:hover .hm-card-img img { transform: scale(1.045); }
         .hm-card-body {
           padding: 1rem 1.1rem 1.2rem;
           display: flex;
@@ -613,15 +646,29 @@ export default function Home() {
             border-color: #fff !important;
           }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+          .hm-ticker-track { animation: none; }
+          .hm-card-img img { transition: none; }
+        }
       `}</style>
     </>
   );
 }
 
 function ProjectCard({ project }: { project: Project }) {
+  const shouldReduceMotion = useReducedMotion();
+  const reveal = {
+    initial: shouldReduceMotion ? false : { opacity: 0, y: 24 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.14 },
+    transition: { duration: shouldReduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] as const },
+    whileHover: shouldReduceMotion ? undefined : { y: -5, transition: { duration: 0.22, ease: "easeOut" } },
+  };
+
   if (project.screenshots) {
     return (
-      <article className="hm-card hm-card-featured" id="butta-health">
+      <motion.article className="hm-card hm-card-featured" id="butta-health" {...reveal}>
         <div className="hm-featured-copy">
           <div className="hm-featured-heading">
             <div>
@@ -670,12 +717,12 @@ function ProjectCard({ project }: { project: Project }) {
             </div>
           ))}
         </div>
-      </article>
+      </motion.article>
     );
   }
 
   return (
-    <div className="hm-card">
+    <motion.div className="hm-card" {...reveal}>
       <div className="hm-card-img">
         <Image
           src={project.logo}
@@ -693,6 +740,6 @@ function ProjectCard({ project }: { project: Project }) {
         </h3>
         <p className="hm-card-desc">{project.about}</p>
       </div>
-    </div>
+    </motion.div>
   );
 }
